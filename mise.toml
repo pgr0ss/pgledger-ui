@@ -121,5 +121,6 @@ description = "Copy pgledger's schema files into internal/pgschema/sql"
 usage = 'arg "[dir]" default="../pgledger"'
 run = [
   'cp "$usage_dir/vendor/scoville-pgsql-ulid/ulid-to-uuid.sql" "$usage_dir/vendor/scoville-pgsql-ulid/uuid-to-ulid.sql" "$usage_dir/pgledger.sql" internal/pgschema/sql/',
+  'cp "$usage_dir/vendor/scoville-pgsql-ulid/LICENSE" internal/pgschema/sql/LICENSE-scoville-pgsql-ulid',
   'git -C "$usage_dir" rev-parse HEAD > internal/pgschema/sql/VERSION',
 ]
