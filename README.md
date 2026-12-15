@@ -34,7 +34,7 @@ This app aims to help address that problem as a companion to [pgledger](https://
 - Everything is linked. Easily click and navigate from accounts to transfers to entries, and more. Also, one-click copy on all IDs and names.
 - Transfers show their idempotency key, linking to every transfer created with it, and their metadata, linking to its trace.
 - Account pages show a balance chart, total funds in and out with the top 5 accounts each way, the balance at any time (as recorded or by event time), and the account's entries.
-- Trace view shows all transfers for a metadata key/value pair (e.g. `payment_id`). A crosstab and an in/out grid put accounts in columns with time flowing downward.
+- Trace view shows all transfers for a metadata key/value pair (e.g. `payment_id`), or every transfer for small development databases. A crosstab and an in/out grid put accounts in columns with time flowing downward.
 - Local settings allow switching between light/dark mode and UTC/local timezone.
 
 ## Run without cloning

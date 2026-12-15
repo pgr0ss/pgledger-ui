@@ -66,6 +66,7 @@ CREATE TABLE pgledger_transfers (
 CREATE INDEX ON pgledger_transfers (from_account_id);
 CREATE INDEX ON pgledger_transfers (to_account_id);
 CREATE INDEX ON pgledger_transfers (event_at);
+CREATE INDEX ON pgledger_transfers (created_at);
 
 -- One row per transfer created by a call with an idempotency key. request_index
 -- is the transfer's 1-based position in the call, so every claiming call writes
@@ -90,6 +91,7 @@ CREATE TABLE pgledger_entries (
 
 CREATE INDEX ON pgledger_entries (account_id);
 CREATE INDEX ON pgledger_entries (transfer_id);
+CREATE INDEX ON pgledger_entries (created_at);
 
 CREATE VIEW pgledger_accounts_view AS
 SELECT
@@ -266,7 +268,7 @@ BEGIN
                 FROM pgledger_idempotency_keys k
                 INNER JOIN pgledger_transfers_view v ON k.transfer_id = v.id
                 WHERE k.idempotency_key = pgledger_create_transfers.idempotency_key
-                ORDER BY v.id;
+                ORDER BY k.request_index;
                 RETURN;
             END IF;
 
@@ -365,11 +367,11 @@ BEGIN
         FROM unnest(transfer_ids) WITH ORDINALITY AS claimed (transfer_id, request_index);
     END IF;
 
-    -- Return all created transfers
+    -- Return all created transfers in request order
     RETURN QUERY
-    SELECT *
-    FROM pgledger_transfers_view
-    WHERE id = ANY(transfer_ids)
-    ORDER BY id;
+    SELECT v.*
+    FROM unnest(transfer_ids) WITH ORDINALITY AS created (transfer_id, request_index)
+    INNER JOIN pgledger_transfers_view v ON v.id = created.transfer_id
+    ORDER BY created.request_index;
 END;
 $$ LANGUAGE plpgsql;

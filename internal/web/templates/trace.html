@@ -1,6 +1,10 @@
 {{define "content"}}
-  {{if .Value}}
-    <h1><a href="/trace?key={{.Key}}">{{.Key}}</a> = {{.Value}}</h1>
+  {{if or .All .Value}}
+    {{if .All}}
+      <h1>All transfers</h1>
+    {{else}}
+      <h1><a href="/trace?key={{.Key}}">{{.Key}}</a> = {{.Value}}</h1>
+    {{end}}
     <nav class="tabs">
       <a href="{{withParam .URL "view" "crosstab"}}"
          class="{{if eq .View "crosstab"}}active{{end}}">Crosstab</a>
@@ -57,6 +61,9 @@
     <h1>Trace</h1>
     <p class="muted">
       Follow money across accounts by a transfer metadata key and value, e.g. <code>payment_id</code>.
+    </p>
+    <p class="muted">
+      Or show <a href="/trace?all=1">all transfers</a> (note that this may be slow with lots of transfers).
     </p>
     <form action="/trace" method="get" class="search" data-live="#results">
       <input type="search"
