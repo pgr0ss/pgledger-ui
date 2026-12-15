@@ -380,6 +380,7 @@ type traceTransfer struct {
 type tracePage struct {
 	base
 	Key, VQ, Value string
+	All            bool
 	Keys           []ledger.KeyCount
 	ExactKey       bool
 	Values         []ledger.TraceValue
@@ -394,12 +395,19 @@ func (s *server) trace(w http.ResponseWriter, r *http.Request) {
 	p := tracePage{
 		Title: "Trace", Nav: "trace", URL: r.URL,
 		Key: r.FormValue("key"), VQ: r.FormValue("vq"), Value: r.FormValue("value"),
+		All:  r.FormValue("all") == "1",
 		View: r.FormValue("view"), Order: ledger.ParseOrder(r.FormValue("order")),
 	}
 
-	if p.Key != "" && p.Value != "" {
-		p.Title = p.Key + " = " + p.Value
-		entries, truncated, err := s.store.GridEntries(ctx, ledger.GridFilter{MetaKey: p.Key, MetaValue: p.Value}, p.Order, ledger.MaxGridTransfers)
+	if p.All || (p.Key != "" && p.Value != "") {
+		var f ledger.GridFilter
+		if p.All {
+			p.Title, p.Key, p.Value = "All transfers", "", ""
+		} else {
+			p.Title = p.Key + " = " + p.Value
+			f = ledger.GridFilter{MetaKey: p.Key, MetaValue: p.Value}
+		}
+		entries, truncated, err := s.store.GridEntries(ctx, f, p.Order, ledger.MaxGridTransfers)
 		if err != nil {
 			s.fail(w, r, err, "")
 			return

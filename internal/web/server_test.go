@@ -167,6 +167,18 @@ func TestTraceGrid(t *testing.T) {
 	assert.Contains(t, body, "+ in")
 }
 
+func TestTraceAll(t *testing.T) {
+	f := newFixture(t)
+	status, body := f.get(t, "/trace?all=1&view=transfers")
+	assert.Equal(t, http.StatusOK, status)
+	assert.Contains(t, body, "<h1>All transfers</h1>")
+	for _, id := range []string{f.Transfer(t, "p_123", "refund_sent").ID, f.Transfer(t, "p_456", "payment_created").ID} {
+		assert.Contains(t, body, `href="/transfers/`+id+`"`)
+	}
+	assert.Contains(t, body, "/trace?key=payment_id&amp;value=p_456")
+	assert.Contains(t, body, `href="/trace?all=1&amp;view=inout"`)
+}
+
 func TestSearchPartial(t *testing.T) {
 	f := newFixture(t)
 	_, body := f.get(t, "/search?q=p_12")
