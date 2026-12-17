@@ -1,7 +1,7 @@
 [tools]
 go = "1.27.5"
 uv = "0.13.13"             # backs the pipx: installer
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 "pipx:sqlfluff" = "4.6.0"
 sqlc = "1.31.1"           # registry resolves to aqua:sqlc-dev/sqlc
 "pipx:djlint" = "1.54.5"
