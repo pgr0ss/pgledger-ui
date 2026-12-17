@@ -6,7 +6,7 @@ golangci-lint = "2.15.0"
 sqlc = "1.31.1"           # registry resolves to aqua:sqlc-dev/sqlc
 "pipx:djlint" = "1.54.5"
 biome = "2.6.4"
-watchexec = "2.8.0"
+watchexec = "2.9.0"
 
 [env]
 _.file = ".env"
